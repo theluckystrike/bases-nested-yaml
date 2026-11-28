@@ -1,0 +1,44 @@
+[
+	{
+		"feature": "nested-tree-view",
+		"caption": "Inspect and edit multi-level nested YAML frontmatter in the live side-panel tree view.",
+		"note": "Clients/Acme.md",
+		"commands": ["bases-nested-yaml:open-nested-inspector"],
+		"wait": 800
+	},
+	{
+		"feature": "nested-inspector-modal",
+		"caption": "Quickly inspect, add, and update nested YAML paths from the command modal.",
+		"note": "Clients/Acme.md",
+		"commands": ["bases-nested-yaml:open-nested-inspector-modal"],
+		"wait": 800
+	},
+	{
+		"feature": "what-pro",
+		"caption": "Explore interactive Pro demos for dot-path projection, .base columns, dry-run diffs, saved profiles, and reverse-sync.",
+		"note": "Clients/Acme.md",
+		"commands": ["bases-nested-yaml:what-pro-adds"],
+		"wait": 800
+	},
+	{
+		"feature": "bases-nested-yaml",
+		"caption": "Inspect nested YAML objects and explore Pro dot-path projection into Properties and Bases.",
+		"frames": [
+			{
+				"note": "Clients/Acme.md",
+				"commands": ["bases-nested-yaml:open-nested-inspector"],
+				"hold": 1200
+			},
+			{
+				"note": "Clients/Acme.md",
+				"commands": ["bases-nested-yaml:open-nested-inspector-modal"],
+				"hold": 1200
+			},
+			{
+				"note": "Clients/Acme.md",
+				"commands": ["bases-nested-yaml:what-pro-adds"],
+				"hold": 1400
+			}
+		]
+	}
+]

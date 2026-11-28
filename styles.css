@@ -1,0 +1,218 @@
+.bny-workbench {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 8px 4px;
+}
+
+.bny-header {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+.bny-title-wrap {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.bny-title {
+	margin: 0;
+	font-size: var(--font-ui-medium);
+	overflow-wrap: anywhere;
+}
+
+.bny-subtitle {
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+	overflow-wrap: anywhere;
+}
+
+.bny-toolbar,
+.bny-modal-actions,
+.bny-pro-card-actions {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+.bny-meta-bar {
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+}
+
+.bny-tree {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.bny-tree-row {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	flex-wrap: wrap;
+	padding: 4px 6px 4px min(96px, calc(6px + var(--bny-depth, 0) * 14px));
+	border-radius: var(--radius-s);
+	background: var(--background-secondary);
+}
+
+.bny-tree-toggle {
+	min-width: 28px;
+	min-height: 28px;
+	padding: 0 6px;
+	font-family: var(--font-monospace);
+}
+
+.bny-tree-spacer {
+	display: inline-block;
+	width: 14px;
+}
+
+.bny-node-key {
+	font-family: var(--font-monospace);
+	font-weight: 600;
+	font-size: var(--font-ui-small);
+}
+
+.bny-kind-badge {
+	font-size: var(--font-ui-smaller);
+	padding: 1px 6px;
+	border-radius: var(--radius-s);
+	background: var(--background-modifier-border);
+	color: var(--text-muted);
+}
+
+.bny-value-input,
+.bny-path-input,
+.bny-new-value-input,
+.bny-rule-input,
+.bny-folder-input {
+	flex: 1 1 120px;
+	min-width: 90px;
+}
+
+.bny-row-action {
+	font-size: var(--font-ui-smaller);
+	padding: 2px 8px;
+}
+
+.bny-add-section {
+	border-top: 1px solid var(--background-modifier-border);
+	padding-top: 10px;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.bny-section-heading {
+	margin: 0;
+	font-size: var(--font-ui-small);
+}
+
+.bny-add-row,
+.bny-form-row,
+.bny-rule-row,
+.bny-rules-header {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+	margin-bottom: 8px;
+}
+
+.bny-label {
+	font-size: var(--font-ui-small);
+	font-weight: 500;
+}
+
+.bny-checkbox-label {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: var(--font-ui-small);
+}
+
+.bny-rules-list {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin-bottom: 8px;
+}
+
+.bny-diff-preview {
+	margin-top: 12px;
+	padding: 10px;
+	border-radius: var(--radius-m);
+	background: var(--background-secondary);
+	max-height: 240px;
+	overflow-y: auto;
+}
+
+.bny-diff-list {
+	margin: 6px 0 0;
+	padding-left: 18px;
+	font-size: var(--font-ui-small);
+	overflow-wrap: anywhere;
+}
+
+.bny-error-banner,
+.bny-conflict-item {
+	color: var(--text-error);
+	font-size: var(--font-ui-small);
+	margin: 4px 0;
+}
+
+.bny-empty-state {
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+	margin: 4px 0;
+}
+
+.bny-pro-card {
+	margin-top: 8px;
+	padding: 10px 12px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-m);
+	background: var(--background-secondary);
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.bny-pro-card-header {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.bny-pro-badge {
+	font-size: var(--font-ui-smaller);
+	font-weight: 600;
+	padding: 1px 6px;
+	border-radius: var(--radius-s);
+	background: var(--interactive-accent);
+	color: var(--text-on-accent);
+}
+
+.bny-pro-card-title {
+	font-weight: 600;
+	font-size: var(--font-ui-small);
+}
+
+.bny-pro-card-desc {
+	margin: 0;
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+}
+
+.bny-pro-upgrade-link {
+	font-size: var(--font-ui-small);
+	font-weight: 600;
+	text-decoration: none;
+}

@@ -1,0 +1,539 @@
+{
+ "slug": "bases-nested-yaml",
+ "module": "products/bases-nested-yaml/src/engine.ts",
+ "function": "planNestedYaml",
+ "cases": [
+  {
+   "name": "free set-nested creates multi-level object path",
+   "args": [
+    [
+     {
+      "path": "Clients/Acme.md",
+      "frontmatter": {
+       "status": "active"
+      }
+     }
+    ],
+    {
+     "mode": "set-nested",
+     "isPro": false,
+     "dotPath": "client.billing.rate",
+     "value": 185
+    }
+   ],
+   "expected": {
+    "changedCount": 1,
+    "skippedCount": 0,
+    "conflicts": [],
+    "firstFrontmatter": {
+     "status": "active",
+     "client": {
+      "billing": {
+       "rate": 185
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "free set-nested updates existing leaf without touching siblings",
+   "args": [
+    [
+     {
+      "path": "Clients/Acme.md",
+      "frontmatter": {
+       "author": {
+        "name": "Ada",
+        "role": "Lead"
+       }
+      }
+     }
+    ],
+    {
+     "mode": "set-nested",
+     "isPro": false,
+     "dotPath": "author.name",
+     "value": "Ada Lovelace"
+    }
+   ],
+   "expected": {
+    "changedCount": 1,
+    "skippedCount": 0,
+    "conflicts": [],
+    "firstFrontmatter": {
+     "author": {
+      "name": "Ada Lovelace",
+      "role": "Lead"
+     }
+    }
+   }
+  },
+  {
+   "name": "free set-nested is no-op when value already matches",
+   "args": [
+    [
+     {
+      "path": "Clients/Acme.md",
+      "frontmatter": {
+       "author": {
+        "name": "Ada"
+       }
+      }
+     }
+    ],
+    {
+     "mode": "set-nested",
+     "isPro": false,
+     "dotPath": "author.name",
+     "value": "Ada"
+    }
+   ],
+   "expected": {
+    "changedCount": 0,
+    "skippedCount": 1,
+    "conflicts": []
+   }
+  },
+  {
+   "name": "free delete-nested prunes empty parent objects when enabled",
+   "args": [
+    [
+     {
+      "path": "Clients/Acme.md",
+      "frontmatter": {
+       "status": "active",
+       "client": {
+        "billing": {
+         "rate": 185
+        }
+       }
+      }
+     }
+    ],
+    {
+     "mode": "delete-nested",
+     "isPro": false,
+     "dotPath": "client.billing.rate",
+     "pruneEmptyParents": true
+    }
+   ],
+   "expected": {
+    "changedCount": 1,
+    "skippedCount": 0,
+    "conflicts": [],
+    "firstFrontmatter": {
+     "status": "active"
+    }
+   }
+  },
+  {
+   "name": "free delete-nested keeps empty parent when pruneEmptyParents is false",
+   "args": [
+    [
+     {
+      "path": "Clients/Acme.md",
+      "frontmatter": {
+       "author": {
+        "name": "Ada"
+       }
+      }
+     }
+    ],
+    {
+     "mode": "delete-nested",
+     "isPro": false,
+     "dotPath": "author.name",
+     "pruneEmptyParents": false
+    }
+   ],
+   "expected": {
+    "changedCount": 1,
+    "skippedCount": 0,
+    "conflicts": [],
+    "firstFrontmatter": {
+     "author": {}
+    }
+   }
+  },
+  {
+   "name": "free set-nested rejects prototype-polluting path segment",
+   "args": [
+    [
+     {
+      "path": "Clients/Acme.md",
+      "frontmatter": {
+       "status": "active"
+      }
+     }
+    ],
+    {
+     "mode": "set-nested",
+     "isPro": false,
+     "dotPath": "client.__proto__.polluted",
+     "value": true
+    }
+   ],
+   "expected": {
+    "changedCount": 0,
+    "skippedCount": 1,
+    "conflictCount": 1
+   }
+  },
+  {
+   "name": "free rejects flatten mode as Pro required",
+   "args": [
+    [
+     {
+      "path": "Clients/Acme.md",
+      "frontmatter": {
+       "author": {
+        "name": "Ada"
+       }
+      }
+     }
+    ],
+    {
+     "mode": "flatten",
+     "isPro": false,
+     "rules": [
+      {
+       "id": "r1",
+       "sourcePath": "author.name",
+       "targetProperty": "author_name",
+       "enabled": true
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "requiresProReason": "Dot-path projection and vault-wide batch flatten"
+   }
+  },
+  {
+   "name": "free rejects reverse-sync mode as Pro required",
+   "args": [
+    [
+     {
+      "path": "Clients/Acme.md",
+      "frontmatter": {
+       "author_name": "Ada"
+      }
+     }
+    ],
+    {
+     "mode": "reverse-sync",
+     "isPro": false,
+     "rules": [
+      {
+       "id": "r1",
+       "sourcePath": "author.name",
+       "targetProperty": "author_name",
+       "enabled": true
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "requiresProReason": "Reverse-sync from flat Properties to nested YAML"
+   }
+  },
+  {
+   "name": "pro flatten projects multi-level nested paths to flat top-level Properties",
+   "args": [
+    [
+     {
+      "path": "Clients/Acme.md",
+      "frontmatter": {
+       "status": "active",
+       "author": {
+        "name": "Ada Lovelace"
+       },
+       "client": {
+        "billing": {
+         "rate": 185,
+         "currency": "USD"
+        }
+       }
+      }
+     }
+    ],
+    {
+     "mode": "flatten",
+     "isPro": true,
+     "rules": [
+      {
+       "id": "r1",
+       "sourcePath": "author.name",
+       "targetProperty": "author_name",
+       "enabled": true
+      },
+      {
+       "id": "r2",
+       "sourcePath": "client.billing.rate",
+       "targetProperty": "client_billing_rate",
+       "enabled": true
+      }
+     ],
+     "overwriteExisting": false
+    }
+   ],
+   "expected": {
+    "changedCount": 1,
+    "skippedCount": 0,
+    "conflicts": [],
+    "firstFrontmatter": {
+     "status": "active",
+     "author": {
+      "name": "Ada Lovelace"
+     },
+     "client": {
+      "billing": {
+       "rate": 185,
+       "currency": "USD"
+      }
+     },
+     "author_name": "Ada Lovelace",
+     "client_billing_rate": 185
+    }
+   }
+  },
+  {
+   "name": "pro flatten flags conflict when target exists and overwrite is false",
+   "args": [
+    [
+     {
+      "path": "Clients/Acme.md",
+      "frontmatter": {
+       "author": {
+        "name": "Ada Lovelace"
+       },
+       "author_name": "Different"
+      }
+     }
+    ],
+    {
+     "mode": "flatten",
+     "isPro": true,
+     "rules": [
+      {
+       "id": "r1",
+       "sourcePath": "author.name",
+       "targetProperty": "author_name",
+       "enabled": true
+      }
+     ],
+     "overwriteExisting": false
+    }
+   ],
+   "expected": {
+    "changedCount": 0,
+    "skippedCount": 1,
+    "conflictCount": 1
+   }
+  },
+  {
+   "name": "pro flatten overwrites target when overwriteExisting is true",
+   "args": [
+    [
+     {
+      "path": "Clients/Acme.md",
+      "frontmatter": {
+       "author": {
+        "name": "Ada Lovelace"
+       },
+       "author_name": "Old Name"
+      }
+     }
+    ],
+    {
+     "mode": "flatten",
+     "isPro": true,
+     "rules": [
+      {
+       "id": "r1",
+       "sourcePath": "author.name",
+       "targetProperty": "author_name",
+       "enabled": true
+      }
+     ],
+     "overwriteExisting": true
+    }
+   ],
+   "expected": {
+    "changedCount": 1,
+    "skippedCount": 0,
+    "conflicts": [],
+    "firstFrontmatter": {
+     "author": {
+      "name": "Ada Lovelace"
+     },
+     "author_name": "Ada Lovelace"
+    }
+   }
+  },
+  {
+   "name": "pro flatten skips disabled rules",
+   "args": [
+    [
+     {
+      "path": "Clients/Acme.md",
+      "frontmatter": {
+       "author": {
+        "name": "Ada"
+       }
+      }
+     }
+    ],
+    {
+     "mode": "flatten",
+     "isPro": true,
+     "rules": [
+      {
+       "id": "r1",
+       "sourcePath": "author.name",
+       "targetProperty": "author_name",
+       "enabled": false
+      }
+     ],
+     "overwriteExisting": true
+    }
+   ],
+   "expected": {
+    "changedCount": 0,
+    "skippedCount": 1,
+    "conflicts": []
+   }
+  },
+  {
+   "name": "pro flatten detects duplicate target property across rules",
+   "args": [
+    [
+     {
+      "path": "Clients/Acme.md",
+      "frontmatter": {
+       "author": {
+        "name": "Ada"
+       },
+       "owner": {
+        "name": "Grace"
+       }
+      }
+     }
+    ],
+    {
+     "mode": "flatten",
+     "isPro": true,
+     "rules": [
+      {
+       "id": "r1",
+       "sourcePath": "author.name",
+       "targetProperty": "person_name",
+       "enabled": true
+      },
+      {
+       "id": "r2",
+       "sourcePath": "owner.name",
+       "targetProperty": "person_name",
+       "enabled": true
+      }
+     ],
+     "overwriteExisting": true
+    }
+   ],
+   "expected": {
+    "conflictCount": 1
+   }
+  },
+  {
+   "name": "pro reverse-sync writes flat Properties back into nested YAML objects",
+   "args": [
+    [
+     {
+      "path": "Clients/Acme.md",
+      "frontmatter": {
+       "author_name": "Grace Hopper",
+       "client_billing_rate": 210,
+       "client": {
+        "billing": {
+         "rate": 185,
+         "currency": "USD"
+        }
+       }
+      }
+     }
+    ],
+    {
+     "mode": "reverse-sync",
+     "isPro": true,
+     "rules": [
+      {
+       "id": "r1",
+       "sourcePath": "author.name",
+       "targetProperty": "author_name",
+       "enabled": true
+      },
+      {
+       "id": "r2",
+       "sourcePath": "client.billing.rate",
+       "targetProperty": "client_billing_rate",
+       "enabled": true
+      }
+     ],
+     "overwriteExisting": true
+    }
+   ],
+   "expected": {
+    "changedCount": 1,
+    "skippedCount": 0,
+    "conflicts": [],
+    "firstFrontmatter": {
+     "author_name": "Grace Hopper",
+     "client_billing_rate": 210,
+     "author": {
+      "name": "Grace Hopper"
+     },
+     "client": {
+      "billing": {
+       "rate": 210,
+       "currency": "USD"
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "pro reverse-sync preserves existing nested value when overwriteExisting is false",
+   "args": [
+    [
+     {
+      "path": "Clients/Acme.md",
+      "frontmatter": {
+       "author_name": "Grace Hopper",
+       "author": {
+        "name": "Ada Lovelace"
+       }
+      }
+     }
+    ],
+    {
+     "mode": "reverse-sync",
+     "isPro": true,
+     "rules": [
+      {
+       "id": "r1",
+       "sourcePath": "author.name",
+       "targetProperty": "author_name",
+       "enabled": true
+      }
+     ],
+     "overwriteExisting": false
+    }
+   ],
+   "expected": {
+    "changedCount": 0,
+    "skippedCount": 1,
+    "conflictCount": 1
+   }
+  }
+ ]
+}

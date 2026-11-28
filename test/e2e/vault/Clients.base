@@ -1,0 +1,9 @@
+filters:
+  and:
+    - file.folder == "Clients"
+views:
+  - type: table
+    name: Clients table
+    order:
+      - file.name
+      - note.status

@@ -1,0 +1,25 @@
+{
+	"id": "bases-nested-yaml",
+	"name": "Bases Nested YAML",
+	"version": "1.0.0",
+	"changes": [],
+	"tip": "Open the Nested YAML inspector side panel to edit multi-level objects like client.billing.rate without breaking top-level Properties.",
+	"thanks": "Hi, I am Michael, a solo developer in Poland. Bases Nested YAML is one of over 100 small plugins that I make. Thank you for using it with Properties and Bases.",
+	"related": [
+		{
+			"id": "bases-property-repair",
+			"name": "Bases Property Repair",
+			"blurb": "Find and fix inconsistent property types and missing values across a Base."
+		},
+		{
+			"id": "bases-filter-switches",
+			"name": "Bases Filter Switches",
+			"blurb": "Turn saved Bases filters on or off with switches."
+		},
+		{
+			"id": "bases-descendant-filter",
+			"name": "Bases Descendant Filter",
+			"blurb": "Filter a Base view to all descendants of a root note."
+		}
+	]
+}
