@@ -1,11 +1,11 @@
 {
-	"id": "bases-nested-yaml",
-	"name": "Bases Nested YAML",
-	"version": "1.0.0",
-	"minAppVersion": "1.13.4",
-	"description": "Inspect and edit multi-level nested YAML frontmatter and project nested paths into Properties and Bases.",
-	"author": "Michael Lip",
-	"authorUrl": "https://github.com/theluckystrike",
-	"fundingUrl": "https://github.com/sponsors/theluckystrike",
-	"isDesktopOnly": false
+  "id": "bases-nested-yaml",
+  "name": "Bases Nested YAML",
+  "version": "1.0.1",
+  "minAppVersion": "1.13.4",
+  "description": "Inspect and edit multi-level nested YAML frontmatter and project nested paths into Properties and Bases.",
+  "author": "Michael Lip",
+  "authorUrl": "https://github.com/theluckystrike",
+  "fundingUrl": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565",
+  "isDesktopOnly": false
 }

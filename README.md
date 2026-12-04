@@ -4,7 +4,7 @@ Bases Nested YAML lets you inspect and edit multi-level nested YAML frontmatter 
 
 <img src="https://raw.githubusercontent.com/theluckystrike/bases-nested-yaml/HEAD/docs/bases-nested-yaml.gif" alt="Inspecting nested YAML objects and exploring Pro projection in Bases Nested YAML" width="720">
 
-Payment is required for full access. Pro costs $15 one time or $5 a month: [Sponsor](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=666162&frequency=one-time&metadata_source=bases-nested-yaml) or [$15 one-time offer](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=666162&metadata_source=bases-nested-yaml).
+Payment is required for full access. Pro costs $29 one time or $9 a month: [Sponsor](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565&frequency=one-time&metadata_source=bases-nested-yaml) or [$29 one-time offer](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565&metadata_source=bases-nested-yaml).
 
 ## Quick start
 
@@ -57,11 +57,11 @@ The command "What Pro adds" shows each Pro feature with an interactive demo on s
 - Save and reuse named projection profiles with custom separators, prefixes, and rule sets.
 - Reverse-sync flat Properties back into nested YAML and revert batches from the undo stack.
 
-Sponsor $5 a month, or $15 once. When you have paid $15 in total, Pro stays on.
+Sponsor $9 a month, or $29 once. When you have paid $29 in total, Pro stays on.
 
 To activate Pro:
 
-1. Sponsor through [GitHub Sponsors](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=666162&frequency=one-time&metadata_source=bases-nested-yaml). A total payment of $15 meets the payment requirement for Pro without further payment. Sign-in and the checks below still apply.
+1. Sponsor through [GitHub Sponsors](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565&frequency=one-time&metadata_source=bases-nested-yaml). A total payment of $29 meets the payment requirement for Pro without further payment. Sign-in and the checks below still apply.
 2. In Obsidian, open the settings of Bases Nested YAML and select "Sign in with GitHub".
 3. Paste the copied code at github.com/login/device and approve.
 
@@ -100,7 +100,7 @@ The undo stack is kept in memory for your active session (up to 20 batches) so y
 
 ## Payment, account and network
 
-The core features are free. Pro features need a GitHub Sponsors sponsorship of theluckystrike: $5 a month or more, or $15 once. A total payment of $15 meets the payment requirement for Pro without further payment. Sign-in and the checks below still apply. Your notes stay readable and editable with or without Pro.
+The core features are free. Pro features need a GitHub Sponsors sponsorship of theluckystrike: $9 a month or more, or $29 once. A total payment of $29 meets the payment requirement for Pro without further payment. Sign-in and the checks below still apply. Your notes stay readable and editable with or without Pro.
 
 [One payment turns on Pro in every NoteMods plugin](https://notemods.com/pro/).
 
